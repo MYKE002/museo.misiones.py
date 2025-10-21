@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museo Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+  <style>
+    /* QUE OFRECE LA PÁGINA */
+    /* Por defecto, 3 tarjetas por fila */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Pantallas medianas: 2 tarjetas por fila si es menor a 900px */
+    @media (max-width: 900px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Pantallas pequeñas: 1 tarjeta por fila si es menor a 600px */
+    @media (max-width: 600px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* todo apilado */
+  </style>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">Museo Virtual</div>
+    <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+    <ul class="menu">
+      <li><a href="index.html" class="nav-link active">Inicio</a></li>
+      <li><a href="infoMuseo.html" class="nav-link">Sobre el Museo</a></li>
+      <li><a href="entorno.html" class="nav-link">Entorno Virtual</a></li>
+      <li><a href="coleccion.html" class="nav-link">Colección 3D</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="inicio">
+    <div class="welcome-card">
+      <h1>Bienvenido al Museo Virtual</h1>
+      <p>Explora el arte jesuítico-guaraní desde tu hogar, con experiencias inmersivas y modelos 3D interactivos.</p>
+      <a href="coleccion.html" class="btn">Explorar ahora</a>
+    </div>
+  </header>
+
+  <!-- ===== QUÉ OFRECE LA PÁGINA ===== -->
+  <section class="features section">
+    <h2>Qué ofrece la página</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Modelos 3D Interactivos</h3>
+        <p>Explora las piezas del museo con audios e información en español, portugués e inglés. Aprende mientras
+          interactúas con cada obra.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Entorno Virtual</h3>
+        <p>Sumérgete en un espacio virtualizado que integra todas las piezas, permitiendo moverse, interactuar y conocer
+          la historia del museo.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Experiencia Mejorada</h3>
+        <p>Una interfaz intuitiva y visualmente atractiva hace que la visita digital se sienta cercana a la experiencia
+          real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2025 Museo Virtual — Todos los derechos reservados</p>
+  </footer>
+
+  <script src="recursos_java/navbar.js" defer></script>
+  <script>
+    // Animaciones de secciones
+    const sections = document.querySelectorAll('.section, .hero');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+
+</html>

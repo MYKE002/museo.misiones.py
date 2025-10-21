@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entorno Virtual - Museo Virtual</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/entorno.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Museo Virtual</div>
+
+    <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+
+    <ul class="menu">
+      <li><a href="index.html" class="nav-link">Inicio</a></li>
+      <li><a href="infoMuseo.html" class="nav-link">Sobre el Museo</a></li>
+      <li><a href="entorno.html" class="nav-link active">Entorno Virtual</a></li>
+      <li><a href="coleccion.html" class="nav-link">Colección 3D</a></li>
+    </ul>
+  </nav>
+
+  <section id="entorno" class="section">
+    <h2>Entorno Virtual</h2>
+    <p>Sumérgete en el recorrido completo del museo en 3D.</p>
+
+    <div class="viewer-container" id="viewer">
+      <iframe src="ProyectoMuseoWeb/index.html" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Museo Virtual | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Detectar si es un dispositivo móvil
+    function esDispositivoMovil() {
+      return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (esDispositivoMovil()) {
+        const viewerContainer = document.getElementById("viewer");
+
+        if (viewerContainer) {
+          // Eliminar el iframe para no cargar el entorno 3D
+          viewerContainer.innerHTML = `
+            <div id="aviso-movil">
+              <h4>Entorno 3D no disponible</h4>
+              <p>Actualmente, el recorrido virtual del museo solo está disponible desde una computadora.</p>
+              <p>Te invitamos a explorar el resto de nuestra colección desde tu dispositivo móvil.</p>
+            </div>
+          `;
+        }
+
+        // Estilos con estética del museo
+        const style = document.createElement("style");
+        style.textContent = `
+          #aviso-movil {
+            background: #faf8f3;
+            color: #2b2b2b;
+            border: 1px solid #d6c79c;
+            border-radius: 12px;
+            padding: 2rem 1.8rem;
+            text-align: center;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 2.5rem auto;
+            max-width: 650px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            animation: fadeIn 0.6s ease-out;
+          }
+
+          #aviso-movil h3 {
+            font-size: 1.4rem;
+            color: #7a6936;
+            margin-bottom: 0.9rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(122,105,54,0.2);
+            padding-bottom: 0.4rem;
+          }
+
+          #aviso-movil p {
+            margin: 0.6rem 0;
+          }
+
+          @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+    });
+  </script>
+
+  <script>
+    // --- Centrar el visor al cargar ---
+    function centerViewerOnLoad() {
+      const nav = document.querySelector('nav');
+      const viewer = document.getElementById('viewer');
+      if (!viewer) return;
+
+      const navHeight = nav ? nav.offsetHeight : 0;
+      const viewerRect = viewer.getBoundingClientRect();
+      const viewerAbsTop = viewerRect.top + window.scrollY;
+      let targetY = viewerAbsTop - navHeight - ((window.innerHeight - viewerRect.height) / 2);
+      targetY = Math.max(0, targetY);
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+
+    window.addEventListener('load', centerViewerOnLoad);
+    window.addEventListener('resize', () => {
+      clearTimeout(window._resizeTimeout);
+      window._resizeTimeout = setTimeout(centerViewerOnLoad, 150);
+    });
+  </script>
+
+  <script>
+    // Animación de aparición del iframe
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    const viewer = document.querySelector('.viewer-container');
+    if (viewer) observer.observe(viewer);
+  </script>
+
+  <script src="recursos_java/navbar.js" defer></script>
+
+</body>
+</html>

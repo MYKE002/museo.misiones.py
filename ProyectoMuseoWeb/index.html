@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>Entorno Virtual | Museo 3D</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="shortcut icon" href="TemplateData/favicon.ico">
+  <link rel="stylesheet" href="TemplateData/style.css">
+
+  <style>
+    /* ===== RESET (OPTIMIZADO) Y CONTENEDOR UNITY (Mantenidos) ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    #unity-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      border: none;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: none;
+    }
+
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ===== FOOTER UNITY (FLEXBOX y ESPACIADO) ===== */
+    #unity-footer {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 8px 10px;
+      z-index: 20;
+
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      /* Espacio horizontal entre los elementos */
+
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    #unity-build-title {
+      color: white;
+      white-space: nowrap;
+      /* Evita que se rompa la línea en escritorio */
+    }
+
+    /* Estilo del botón de pantalla completa (Ícono/Botón) */
+    #unity-fullscreen-button {
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+
+      background: #d4af37;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      transition: background 0.3s ease;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* Inyectamos el icono (ejemplo Unicode) */
+    #unity-fullscreen-button::before {
+      content: "⛶";
+      display: block;
+    }
+
+    #unity-fullscreen-button:hover {
+      background: #b8962d;
+    }
+
+    /* ===== RESPONSIVE (CLAVE: OCULTAR TÍTULO EN MÓVIL) ===== */
+    @media (max-width: 768px) {
+
+      /* 1. CLAVE: Ocultamos el título del proyecto en pantallas pequeñas */
+      #unity-build-title {
+        display: none;
+      }
+
+      /* 2. Reducimos el padding y el tamaño del botón para ahorrar espacio */
+      #unity-footer {
+        padding: 5px 8px;
+      }
+
+      #unity-fullscreen-button {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+      }
+    }
+
+    /* ===== LOADING BAR (Mantenido) ===== */
+    /* ... (código mantenido para loading bar) ... */
+  </style>
+
+</head>
+
+<body>
+  <div id="unity-container" class="unity-desktop">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+    <div id="unity-loading-bar">
+      <div id="unity-logo"></div>
+      <div id="unity-progress-bar-empty">
+        <div id="unity-progress-bar-full"></div>
+      </div>
+    </div>
+    <div id="unity-warning"> </div>
+
+    <div id="unity-footer">
+      <div id="unity-build-title">Escena Proyecto Museo</div>
+      <button id="unity-fullscreen-button" title="Pantalla Completa"></button>
+    </div>
+  </div>
+
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+
+    // ... (unityShowBanner function remains unchanged) ...
+    function unityShowBanner(msg, type) {
+      var warningBanner = document.querySelector("#unity-warning");
+      function updateBannerVisibility() {
+        warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+      }
+      var div = document.createElement('div');
+      div.innerHTML = msg;
+      warningBanner.appendChild(div);
+      if (type == 'error') div.style = 'background: red; padding: 10px;';
+      else {
+        if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+        setTimeout(function () {
+          warningBanner.removeChild(div);
+          updateBannerVisibility();
+        }, 5000);
+      }
+      updateBannerVisibility();
+    }
+
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/ProyectoMuseoWeb.loader.js";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/ProyectoMuseoWeb.data",
+      frameworkUrl: buildUrl + "/ProyectoMuseoWeb.framework.js",
+      codeUrl: buildUrl + "/ProyectoMuseoWeb.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "EscenaProyectoMuseo",
+      productVersion: "0.1.0",
+      showBanner: unityShowBanner,
+    };
+
+    // === Ajuste de resolución ===
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      // Mobile device style: fill the whole browser client area with the game canvas:
+      var meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+      document.querySelector("#unity-container").className = "unity-mobile";
+      canvas.className = "unity-mobile";
+    } else {
+      // CLAVE: Eliminamos las dimensiones fijas de escritorio en JS
+      document.querySelector("#unity-container").className = "unity-desktop";
+    }
+
+    document.querySelector("#unity-loading-bar").style.display = "block";
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = () => {
+      createUnityInstance(canvas, config, (progress) => {
+        document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+      }).then((unityInstance) => {
+        document.querySelector("#unity-loading-bar").style.display = "none";
+
+        // Reemplazamos el div/button por un botón real y le damos el evento
+        document.querySelector("#unity-fullscreen-button").onclick = () => {
+          unityInstance.SetFullscreen(1);
+        };
+
+      }).catch((message) => {
+        alert(message);
+      });
+    };
+
+    document.body.appendChild(script);
+
+  </script>
+</body>
+
+</html>

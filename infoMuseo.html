@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre el Museo - Museo Virtual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">Museo Virtual</div>
+        <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+        <ul class="menu">
+            <li><a href="index.html" class="nav-link">Inicio</a></li>
+            <li><a href="infoMuseo.html" class="nav-link active">Sobre el Museo</a></li>
+            <li><a href="entorno.html" class="nav-link">Entorno Virtual</a></li>
+            <li><a href="coleccion.html" class="nav-link">Colección 3D</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTEXTO HISTÓRICO ===== -->
+    <section class="museum-history section">
+        <h2>Contexto Histórico</h2>
+        <div class="history-card-responsive">
+            <img src="img/fotomuseo.png" alt="Contexto histórico del Museo">
+            <div class="history-text">
+                <div class="parrafos-historia">
+                    <p>El edificio que conocemos hoy como el Museo Diocesano de Arte Jesuítico de San Ignacio Guazú
+                        formaba parte del antiguo colegio de la reducción, hasta la expulsión de los Jesuitas en 1767.
+                        Al regresar a San Ignacio Guazú en 1933, los jesuitas ocuparon el mismo edificio mientras se
+                        construía su casa.</p>
+                    <p>A principios de los años 70, el Gobierno de Paraguay solicitó apoyo a la UNESCO para salvar del
+                        abandono el acervo cultural jesuítico. Aunque la solicitud no fue atendida, el Dr. Paul Frings
+                        inició una campaña para buscar recursos y comenzar la recuperación de las obras.</p>
+                    <p>Gracias a la mediación del Padre Pedro Arrupe y la colaboración del Padre Josef Ubelmesser SJ y
+                        del Padre Antonio González Dorado, se organizó en 1977 la Fundación Paracuaria, clave en la
+                        recuperación de las Misiones de la parte paraguaya. También se destacó la labor del Hermano
+                        Antonio Fernández Mateo y de los Sres. Bernardo Ismachoviez y Tito González, restaurador de la
+                        mayor parte de las esculturas.</p>
+                    <p>Oficialmente, el museo fue inaugurado en 1978, albergando una colección extraordinaria de
+                        esculturas talladas y policromadas de los siglos XVII y XVIII.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VALORES Y LEGADO ===== -->
+    <section class="about-museum section">
+        <h2>Valores y Legado</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <img src="img/fotoentrada.webp" alt="Historia del Museo">
+                <div class="card-content">
+                    <h3>Importancia</h3>
+                    <p>El museo resguarda siglos de arte y cultura jesuítica, conectando a la comunidad con su
+                        patrimonio histórico y espiritual.</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <img src="img/fotopasillo.jpg" alt="Misión del Museo">
+                <div class="card-content">
+                    <h3>Misión</h3>
+                    <p>Continuar la obra evangelizadora y cultural, fomentando el crecimiento humano y espiritual
+                        mediante arte y educación.</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <img src="img/fotoplaca.jpg" alt="Visión del Museo">
+                <div class="card-content">
+                    <h3>Visión</h3>
+                    <p>Preservar y divulgar el patrimonio jesuítico-guaraní, promoviendo actividades artísticas,
+                        históricas y espirituales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>&copy; 2025 Museo Virtual — Todos los derechos reservados</p>
+    </footer>
+
+    <script src="recursos_java/navbar.js" defer></script>
+    <script>
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.2 });
+        sections.forEach(section => observer.observe(section));
+    </script>
+
+</body>
+
+</html>

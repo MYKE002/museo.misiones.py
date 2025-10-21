@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colección 3D - Museo Virtual</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/coleccion.css">
+
+  <!-- Librería para modelos 3D -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+  
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">Museo Virtual</div>
+  
+  <!-- Botón hamburguesa -->
+  <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+
+  <ul class="menu">
+    <li><a href="index.html" class="nav-link">Inicio</a></li>
+    <li><a href="infoMuseo.html" class="nav-link">Sobre el Museo</a></li>
+    <li><a href="entorno.html" class="nav-link">Entorno Virtual</a></li>
+    <li><a href="coleccion.html" class="nav-link active">Colección 3D</a></li>
+  </ul>
+</nav>
+
+
+  <!-- ===== SECCIÓN COLECCIÓN ===== -->
+  <section class="models section 1">
+    <h2>Colección 3D</h2>
+    <p>Explora las piezas digitalizadas en 3D de nuestro museo.</p>
+
+    <!-- ==== GRID PRINCIPAL ==== -->
+    <div class="grid-models">
+
+      <!-- Ejemplo de modelo: repite la misma estructura para los demás -->
+      <div class="model-card">
+        <h3>Reloj Solar</h3>
+        <model-viewer 
+          src="modelos/RelojSolar.glb" 
+          loading="lazy" ...
+          alt="Reloj Solar"
+          auto-rotate 
+          camera-controls 
+          shadow-intensity="1"
+          style="width:100%; height:400px;">
+        </model-viewer>
+        <button class="info-btn" data-model="reloj-solar">Más Información</button>
+      </div>
+
+      <div class="model-card">
+        <h3>San Antonio de Padua</h3>
+        <model-viewer 
+          src="modelos/SanAntonio.glb" 
+          alt="San Antonio de Padua"
+          loading="lazy" ...
+          auto-rotate 
+          camera-controls 
+          shadow-intensity="1"
+          style="width:100%; height:400px;">
+        </model-viewer>
+        <button class="info-btn" data-model="san-antonio">Más Información</button>
+      </div>
+
+      <div class="model-card">
+        <h3>San Miguel </h3>
+        <model-viewer 
+          src="modelos/SanMiguel.glb" 
+          alt="San Miguel Arcangel"
+          loading="lazy" ...
+          auto-rotate 
+          camera-controls 
+          shadow-intensity="1"
+          style="width:100%; height:400px;">
+        </model-viewer>
+        <button class="info-btn" data-model="san-miguel">Más Información</button>
+      </div>
+
+      <div class="model-card">
+        <h3>Santa Ana Maestra</h3>
+        <model-viewer 
+          src="modelos/SantaAna.glb" 
+          alt="Santa Ana Maestra"
+          loading="lazy" ...
+          auto-rotate 
+          camera-controls 
+          shadow-intensity="1"
+          style="width:100%; height:400px;">
+        </model-viewer>
+        <button class="info-btn" data-model="santa-ana">Más Información</button>
+      </div>
+
+      <div class="model-card">
+        <h3>Cristo con la Cruz</h3>
+        <model-viewer 
+          src="modelos/Cristo_con_la_cruz.glb" 
+          alt="Cristo con la Cruz"
+          loading="lazy" ...
+          auto-rotate 
+          camera-controls 
+          shadow-intensity="1"
+          style="width:100%; height:400px;">
+        </model-viewer>
+        <button class="info-btn" data-model="cristo-cruz">Más Información</button>
+      </div>
+
+      <div class="model-card">
+        <h3>Cristo Resucitado</h3>
+        <model-viewer 
+          src="modelos/CristoResucitado.glb" 
+          alt="Cristo Resucitado"
+          loading="lazy" ...
+          auto-rotate 
+          camera-controls 
+          shadow-intensity="1"
+          style="width:100%; height:400px;">
+        </model-viewer>
+        <button class="info-btn" data-model="cristo-resucitado">Más Información</button>
+      </div>
+    </div>
+    </section>
+
+    <section class="models section 2">
+    <!-- ==== TRABAJOS PROPIOS ==== -->
+    <h2>Trabajo propio del Museo</h2>
+    <p>Explora piezas hechas de cerámica en 3D.</p>
+
+    <div class="grid-models">
+      <div class="model-card">
+        <model-viewer src="modelos/JarraCeramica.glb" alt="Jarra de Ceramica"
+          auto-rotate camera-controls shadow-intensity="1"
+          style="width:100%; height:400px;"></model-viewer>
+      </div>
+
+      <div class="model-card">
+        <model-viewer src="modelos/Ceramica2.glb" alt="Ceramica 2"
+          auto-rotate camera-controls shadow-intensity="1"
+          style="width:100%; height:400px;"></model-viewer>
+      </div>
+
+      <div class="model-card">
+        <model-viewer src="modelos/CopadeCeramica.glb" alt="Copa de Ceramica"
+          auto-rotate camera-controls shadow-intensity="1"
+          style="width:100%; height:400px;"></model-viewer>
+      </div>
+
+      <div class="model-card">
+        <model-viewer src="modelos/Ceramica4.glb" alt="Ceramica 4"
+          auto-rotate camera-controls shadow-intensity="1"
+          style="width:100%; height:400px;"></model-viewer>
+      </div>
+
+      <div class="model-card">
+        <model-viewer src="modelos/ceramica5.glb" alt="Ceramica 5"
+          auto-rotate camera-controls shadow-intensity="1"
+          style="width:100%; height:400px;"></model-viewer>
+      </div>
+
+      <div class="model-card">
+        <model-viewer src="modelos/Muñeca.glb" alt="Muñeca"
+          auto-rotate camera-controls shadow-intensity="1"
+          style="width:100%; height:400px;"></model-viewer>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== MODAL ===== -->
+<div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-content">
+    <button class="close-btn" aria-label="Cerrar">&times;</button>
+    <h3 id="modal-title"></h3>
+
+    <!-- Pestañas de idioma -->
+    <div class="tab-buttons">
+      <button class="tab-btn active" data-tab="spanish">Español</button>
+      <button class="tab-btn" data-tab="portuguese">Portugués</button>
+      <button class="tab-btn" data-tab="english">Inglés</button>
+    </div>
+
+    <!-- Contenido dinámico -->
+    <div class="tab-content active" id="spanish"></div>
+    <div class="tab-content" id="portuguese"></div>
+    <div class="tab-content" id="english"></div>
+  </div>
+</div>
+
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>&copy; 2025 Museo Virtual - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="recursos_java/coleccion.js" defer></script>
+  <script src="recursos_java/navbar.js" defer></script>
+</body>
+</html>
